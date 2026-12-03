@@ -21,6 +21,7 @@
 package mypals.ml.mixin.features.bouncierSlime;
 
 import mypals.ml.interfaces.BlockBehaviorExtension;
+import mypals.ml.settings.YetAnotherCarpetAdditionRules;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
@@ -54,6 +55,9 @@ public abstract class EntityMixin {
             at = @At("HEAD")
     )
     protected void checkBlockCollision(CallbackInfo ci) {
+        if (!YetAnotherCarpetAdditionRules.bouncierSlime) {
+            return;
+        }
         checkSurfaceCollision((Entity) (Object) this);
     }
 
